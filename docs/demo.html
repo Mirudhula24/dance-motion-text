@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dance-motion-text - search dance by description</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+         max-width: 54rem; margin: 0 auto; padding: 2rem 1rem; line-height: 1.5; }
+  h1 { margin-bottom: 0.2rem; }
+  .lede { color: #666; margin-top: 0; }
+  .query { margin: 2.5rem 0 0; }
+  .typed { font-size: 1.15rem; font-weight: 600; }
+  .typed::before { content: '\201c'; }
+  .typed::after { content: '\201d'; }
+  .row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; }
+  figure { margin: 0; width: 9.5rem; }
+  figure img { width: 100%; border-radius: 6px; background: #fff; }
+  figcaption { font-size: 0.78rem; color: #666; margin-top: 0.3rem; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #666;
+            border-top: 1px solid #ddd; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<h1>Search dance by description</h1>
+<p class="lede">Each description below was typed as plain text. The clips beside it are what the
+model picked out of 5,226 two-second clips, danced by 10 people it never saw during
+training. It was never told the genre of anything.</p>
+<div class="query"><p class="typed">explosive, sharp, bouncing hard movement</p><div class="row"><figure><img src="demo_0_0.gif" alt="Krump clip"><figcaption>Krump, dancer 30<br>explosive, sharp, slightly bent, shifting weight, using the whole body, bouncing hard movement</figcaption></figure><figure><img src="demo_0_1.gif" alt="Ballet Jazz clip"><figcaption>Ballet Jazz, dancer 09<br>explosive, sharp, upright, travelling across the floor, led by the legs, bouncing hard movement</figcaption></figure></div></div>
+<div class="query"><p class="typed">slow, smooth, upright movement</p><div class="row"><figure><img src="demo_1_0.gif" alt="Street Jazz clip"><figcaption>Street Jazz, dancer 03<br>slow, smooth, upright, shifting weight, led by the arms, level and even movement</figcaption></figure><figure><img src="demo_1_1.gif" alt="Street Jazz clip"><figcaption>Street Jazz, dancer 03<br>slow, smooth, upright, rooted to one spot, led by the legs, bouncing hard movement</figcaption></figure></div></div>
+<div class="query"><p class="typed">low to the ground, footwork-driven movement</p><div class="row"><figure><img src="demo_2_0.gif" alt="Break clip"><figcaption>Break, dancer 06<br>quick, sharp, low to the ground, travelling across the floor, led by the legs, bouncing hard movement</figcaption></figure><figure><img src="demo_2_1.gif" alt="Ballet Jazz clip"><figcaption>Ballet Jazz, dancer 09<br>explosive, sharp, low to the ground, travelling across the floor, led by the legs, bouncing hard movement</figcaption></figure></div></div>
+<div class="query"><p class="typed">led by the arms, staying in place movement</p><div class="row"><figure><img src="demo_3_0.gif" alt="Street Jazz clip"><figcaption>Street Jazz, dancer 03<br>quick, smooth, upright, shifting weight, led by the arms, level and even movement</figcaption></figure><figure><img src="demo_3_1.gif" alt="Lock clip"><figcaption>Lock, dancer 15<br>quick, loose, upright, rooted to one spot, led by the arms, level and even movement</figcaption></figure></div></div>
+<div class="query"><p class="typed">quick, loose, gently bouncing movement</p><div class="row"><figure><img src="demo_4_0.gif" alt="House clip"><figcaption>House, dancer 21<br>explosive, loose, upright, travelling across the floor, using the whole body, gently bouncing movement</figcaption></figure><figure><img src="demo_4_1.gif" alt="House clip"><figcaption>House, dancer 21<br>explosive, loose, low to the ground, travelling across the floor, using the whole body, gently bouncing movement</figcaption></figure></div></div>
+<div class="query"><p class="typed">level and even, gentle movement</p><div class="row"><figure><img src="demo_5_0.gif" alt="Street Jazz clip"><figcaption>Street Jazz, dancer 03<br>slow, sharp, upright, rooted to one spot, using the whole body, level and even movement</figcaption></figure><figure><img src="demo_5_1.gif" alt="Street Jazz clip"><figcaption>Street Jazz, dancer 03<br>slow, smooth, low to the ground, rooted to one spot, using the whole body, level and even movement</figcaption></figure></div></div>
+<footer>
+<p>From <a href="https://github.com/Mirudhula24/dance-motion-text">dance-motion-text</a>: an
+ST-GCN motion encoder and a text encoder trained contrastively so a clip and a description of how
+it moves land in the same place.</p>
+<p>Movement from the <a href="https://aistdancedb.ongaaccel.jp">AIST Dance Video Database</a>
+(Tsuchida et al., ISMIR 2019) via the AIST++ annotations (Li et al., ICCV 2021), drawn as stick
+figures from the 3D keypoints.</p>
+</footer>
+</body>
+</html>

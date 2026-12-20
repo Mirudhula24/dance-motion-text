@@ -7,7 +7,9 @@ other way and describe a clip in words.
 Built on 3D keypoints from the [AIST++ dataset](https://google.github.io/aistplusplus_dataset/):
 1,408 sequences (5.2 hours) across 10 street and jazz dance genres.
 
-> Work in progress. Steps 1-3 (data, skeleton graph, motion encoder) are done.
+> Work in progress. All six steps have a first version: you can search the clips by typing a
+> description, and [the demo page](https://mirudhula24.github.io/dance-motion-text/demo.html)
+> shows what it finds.
 
 ![Krump stick-figure animation](docs/krump.gif)
 
@@ -17,9 +19,11 @@ Built on 3D keypoints from the [AIST++ dataset](https://google.github.io/aistplu
 2. **Skeleton graph** - 17 joints as nodes, bones as edges. ✅
 3. **Motion encoder** - a spatio-temporal graph network (ST-GCN style) that turns a clip into one vector.
    Sanity check: genre classification on unseen dancers. ✅ (see Results)
-4. **Text encoder** - a frozen pretrained sentence encoder for movement descriptions.
-5. **Alignment** - contrastive (CLIP-style) training so matching clips and descriptions end up close together.
-6. **Demo** - type words, see the best-matching clips as animated stick figures.
+4. **Text encoder** - descriptions generated from measured movement qualities, encoded either by a
+   bag-of-words table or a frozen pretrained sentence encoder. ✅
+5. **Alignment** - contrastive (CLIP-style) training so matching clips and descriptions end up close
+   together. ✅ (see Results)
+6. **Demo** - type words, see the best-matching clips as animated stick figures. ✅
 
 ## Setup
 
@@ -41,7 +45,15 @@ python scripts/explore.py                          # dataset summary + outputs/g
 python scripts/animate.py --genre Krump            # random Krump clip -> outputs/<name>.gif
 python scripts/animate.py --name gBR_sBM_cAll_d04_mBR0_ch01 --seconds 6
 python scripts/train_genre.py                      # ST-GCN genre classifier (~15-30 min on CPU)
+python scripts/train_align.py                      # match clips to descriptions (~20-40 min on CPU)
+python scripts/search.py "low to the ground, footwork-driven movement"
+python scripts/search.py "explosive, sharp, bouncing hard movement" --gifs 1
+python scripts/build_demo.py                       # writes docs/demo.html
 ```
+
+By default the text side is a bag-of-words encoder, which needs no download but only understands the
+project's own vocabulary. For free-text queries, install `sentence-transformers` and add
+`--text-backend sbert` to both commands.
 
 ## Results so far
 
@@ -62,6 +74,33 @@ The mistakes make sense to a dancer: Pop is most often confused with LA-style Hi
 Hip-hop with LA-style Hip-hop, and Ballet Jazz with Street Jazz. Training accuracy reaches 98%
 against 81% on test, so the model still overfits to the 20 training dancers; more
 augmentation or more dancers would help.
+
+**Searching clips by description.** Descriptions are generated from six measured qualities of the
+movement - speed, smoothness, level, travel, arm/leg emphasis and bounce - and never mention the genre,
+so the model has to learn how a clip moves rather than what it was labelled. The two encoders are then
+trained contrastively, CLIP-style, to put a clip and its description in the same place.
+
+Tested with six descriptions written by hand in wordings the model never saw, searching 5,226 clips from
+the 10 held-out dancers. "Correct" means the retrieved clip really does have the qualities asked for:
+
+| Description typed | Top 10 correct | Chance |
+| --- | --- | --- |
+| explosive, sharp, bouncing hard movement | 100% | 10.0% |
+| low to the ground, footwork-driven movement | 100% | 9.1% |
+| level and even, gentle movement | 80% | 5.8% |
+| slow, smooth, upright movement | 80% | 1.9% |
+| led by the arms, staying in place movement | 80% | 9.9% |
+| travelling across the floor, quick movement | 20% | 10.0% |
+| **average** | **77%** | **7.8%** |
+
+The styles it picks out match the descriptions without ever being told about genre: *low to the ground,
+footwork-driven* returns Break, *explosive, sharp, bouncing hard* returns Krump, and *led by the arms,
+staying in place* returns Lock and Street Jazz.
+
+Travel is the weakest quality at 20%, and the reason is structural. Clips are hip-centred on every frame
+so the encoder sees body shape rather than stage position, which also makes travelling across the floor
+invisible to it. The hip trajectory is fed in separately as two extra input channels to compensate, which
+is what lifts travel off zero, but it is still clearly the hardest of the six qualities to retrieve.
 
 ## Data notes
 

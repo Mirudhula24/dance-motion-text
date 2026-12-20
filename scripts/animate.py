@@ -47,29 +47,41 @@ def pick_file(name, genre):
     return random.choice(files)
 
 
-def animate(path, seconds, fps, out_path):
+def animate(path, seconds, fps, out_path, start=0.0, compact=False, title=None):
+    """Save a stick-figure GIF of one sequence.
+
+    compact=True draws the front view only, small and low-resolution, which is
+    what the demo page needs so the repository stays light.
+    """
     info = parse_name(path.name)
     seq = normalize(load_sequence(path), keep_trajectory=True)
-    seq = downsample(seq, fps)[: int(seconds * fps)]
+    seq = downsample(seq, fps)[int(start * fps):][: int(seconds * fps)]
 
     # Front view: x (left-right) vs y (up). Side view: z (front-back) vs y.
-    views = [("Front", 0), ("Side", 2)]
-    fig, axes = plt.subplots(1, 2, figsize=(8, 4.5))
+    views = [("Front", 0)] if compact else [("Front", 0), ("Side", 2)]
+    size = (2.6, 3.0) if compact else (8, 4.5)
+    fig, axes = plt.subplots(1, len(views), figsize=size, squeeze=False)
+    axes = axes[0]
     pad = 0.3
     lines = []
-    for ax, (title, h) in zip(axes, views):
+    for ax, (view_name, h) in zip(axes, views):
         ax.set_xlim(seq[..., h].min() - pad, seq[..., h].max() + pad)
         ax.set_ylim(-0.1, seq[..., 1].max() + pad)
         ax.set_aspect("equal")
-        ax.set_title(title)
+        if not compact:
+            ax.set_title(view_name)
         ax.axhline(0, color="#bbbbbb", lw=1)
         ax.set_xticks([])
         ax.set_yticks([])
+        if compact:
+            for spine in ax.spines.values():
+                spine.set_visible(False)
         view_lines = [ax.plot([], [], lw=3, color=bone_color(a, b),
                               solid_capstyle="round")[0] for a, b in BONES]
         lines.append((h, view_lines))
-    fig.suptitle(f"{info['genre']} ({info['situation']}) - {info['name']}",
-                 fontsize=10)
+    fig.suptitle(title if title is not None
+                 else f"{info['genre']} ({info['situation']}) - {info['name']}",
+                 fontsize=8 if compact else 10)
     fig.tight_layout()
 
     def update(t):
@@ -83,7 +95,7 @@ def animate(path, seconds, fps, out_path):
 
     anim = FuncAnimation(fig, update, frames=len(seq), interval=1000 / fps,
                          blit=True)
-    anim.save(out_path, writer=PillowWriter(fps=fps), dpi=80)
+    anim.save(out_path, writer=PillowWriter(fps=fps), dpi=55 if compact else 80)
     plt.close(fig)
 
 
